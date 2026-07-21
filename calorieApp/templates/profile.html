@@ -1,0 +1,13 @@
+{% extends "master/base.html" %}
+{% block content %}
+{% include "master/message.html" %}
+<h1>profile Info</h1>
+
+<h4>Name: {{request.user.user_info.name}}</h4>
+<h4>AGE: {{request.user.user_info.age}} years</h4>
+<h3>BMR: {{request.user.user_info.bmr}} Kcl</h3>
+
+
+<a href="{% url "UpdateProfile_page" %}" class="btn btn-primary">Update</a>
+{% endblock content %}
+

@@ -1,0 +1,78 @@
+{% extends "master/base.html" %}
+{% block content %}
+{% include "master/message.html" %}
+<h1>Home</h1>
+
+<h4>Required Calorie: {{bmr}}</h4>
+<h4>Today Consumed Calorie: {{total_Calorie}}</h4>
+<h4>Total Count: {{total_count}}</h4>
+<h4>Less or More: {{less_more}}</h4>
+<h4>What You have to do is : {{suggestion}}</h4>
+
+<div class="container">
+<div class="row">
+    <div class="card col-md-4">
+        <div class="card-header" style="background-color: peru;">
+           Required Calorie
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">{{bmr}} kcal</h5>
+        </div>
+    </div>
+
+    <div class="card col-md-4">
+        <div class="card-header" style="background-color: greenyellow;">
+          Today Consumed Calorie
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">{{total_Calorie}} kcal</h5>
+        </div>
+    </div>
+
+    <div class="card col-md-4">
+        <div class="card-header" style="background-color: red;">
+          Less or More
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">{{less_more}} kcal</h5>
+        </div>
+    </div>    
+
+</div>
+</div>
+<div class="container">
+<div class="container" style="align-items: center;">
+<h3>suggestion: {{suggestion}}</h3>
+</div>
+</div>
+
+<div class="container">
+<h1>Today consumed item: {{total_count}}</h1>
+
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">SL</th>
+      <th scope="col">Item Name</th>
+      <th scope="col">Calorie</th>
+      
+    </tr>
+  </thead>
+  <tbody>
+    {% for data in today_consumed_data %}
+    <tr>
+      <th >{{forloop.counter}}</th>
+      <td>{{data.item_name}}</td>
+      <td>{{data.calorie}}</td>
+      
+      
+
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+{% endblock content %}
+
